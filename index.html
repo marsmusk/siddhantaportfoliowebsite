@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Siddhanta Ghosh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="icon" href="https://i.postimg.cc/vZ5C5YLJ/Chat-GPT-Image-Mar-25-2026-06-55-47-PM.png">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #F5F2EC;
+      --ink: #1A1814;
+      --muted: #7A7268;
+      --accent: #C0392B;
+      --card: #EDEAE2;
+      --border: #D5D0C5;
+      --serif: 'DM Serif Display', Georgia, serif;
+      --sans: 'DM Sans', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.4rem 5vw;
+      background: rgba(245,242,236,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo img {
+  height: 60px;   /* adjust based on your design */
+  width: auto;
+  display: block;
+}
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--ink); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 8rem 5vw 4rem;
+      gap: 4rem;
+    }
+    .hero-text { animation: fadeUp 0.9s ease both; }
+    .hero-label {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.2rem;
+    }
+    h1 {
+      font-family: var(--serif);
+      font-size: clamp(2.8rem, 5vw, 4.5rem);
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+    }
+    h1 em { font-style: italic; color: var(--accent); }
+    .hero-sub {
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 38ch;
+      margin-bottom: 2.5rem;
+      line-height: 1.8;
+    }
+    .hero-cta {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink);
+      text-decoration: none;
+      border-bottom: 1.5px solid var(--ink);
+      padding-bottom: 2px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .hero-cta:hover { color: var(--accent); border-color: var(--accent); }
+
+    /* Photo placeholder */
+    .hero-photo {
+      animation: fadeUp 0.9s 0.15s ease both;
+      position: relative;
+    }
+    .photo-frame {
+      width: 100%;
+      max-width: 380px;
+      aspect-ratio: 4/5;
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 4px;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 1rem;
+      color: var(--muted);
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      overflow: hidden;
+      position: relative;
+    }
+    .photo-frame::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 12px,
+        rgba(0,0,0,0.025) 12px,
+        rgba(0,0,0,0.025) 13px
+      );
+    }
+    .photo-frame svg { opacity: 0.35; }
+    .photo-frame span { position: relative; }
+    .photo-tag {
+      position: absolute;
+      bottom: -0.8rem; right: -0.8rem;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.4rem 0.8rem;
+      border-radius: 2px;
+    }
+
+    /* ── SECTION SHARED ── */
+    section { padding: 6rem 5vw; }
+    .section-label {
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.8rem;
+    }
+    h2 {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+    .section-rule {
+      width: 48px; height: 1.5px;
+      background: var(--border);
+      margin-bottom: 3rem;
+    }
+
+    /* ── ABOUT ── */
+    #about { background: var(--card); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+    .about-body { color: var(--muted); font-size: 1.02rem; }
+    .about-body p { margin-bottom: 1.2rem; }
+    .about-body strong { color: var(--ink); font-weight: 500; }
+
+    .skills-grid {
+      display: flex; flex-wrap: wrap; gap: 0.5rem;
+      margin-top: 2rem;
+    }
+    .skill-tag {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border: 1px solid var(--border);
+      padding: 0.3rem 0.75rem;
+      border-radius: 2px;
+      color: var(--muted);
+      background: var(--bg);
+    }
+
+    .about-side {}
+    .info-row {
+      display: flex; justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      padding: 0.85rem 0;
+      font-size: 0.88rem;
+    }
+    .info-row .label { color: var(--muted); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; }
+    .info-row .val { font-weight: 500; text-align: right; }
+
+    .cert-list { margin-top: 2.5rem; }
+    .cert-list h4 {
+      font-family: var(--serif);
+      font-size: 1.1rem;
+      margin-bottom: 1rem;
+    }
+    .cert-item {
+      display: flex; align-items: flex-start; gap: 0.6rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 0.6rem;
+    }
+    .cert-dot {
+      width: 5px; height: 5px;
+      background: var(--accent);
+      border-radius: 50%;
+      margin-top: 0.55em;
+      flex-shrink: 0;
+    }
+
+    /* ── PROJECTS ── */
+    #projects {}
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+    .project-card {
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+      background: var(--card);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      text-decoration: none;
+      color: inherit;
+      display: block;
+    }
+    .project-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.08);
+    }
+    .thumb {
+      width: 100%;
+      aspect-ratio: 16/10;
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 0.6rem;
+      color: var(--muted);
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      position: relative;
+      overflow: hidden;
+    }
+    .thumb::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 10px,
+        rgba(0,0,0,0.02) 10px,
+        rgba(0,0,0,0.02) 11px
+      );
+    }
+    .thumb-icon { opacity: 0.3; position: relative; }
+    .thumb span { position: relative; }
+    .thumb-num {
+      position: absolute;
+      top: 1rem; left: 1rem;
+      font-family: var(--serif);
+      font-size: 1.8rem;
+      color: var(--border);
+      line-height: 1;
+    }
+
+    .project-info { padding: 1.4rem; }
+    .project-tag {
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.4rem;
+    }
+    .project-title {
+      font-family: var(--serif);
+      font-size: 1.1rem;
+      line-height: 1.3;
+      margin-bottom: 0.6rem;
+    }
+    .project-desc {
+      font-size: 0.83rem;
+      color: var(--muted);
+      line-height: 1.7;
+      margin-bottom: 1rem;
+    }
+    .project-link {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink);
+      border-bottom: 1px solid var(--ink);
+      padding-bottom: 1px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .project-card:hover .project-link { color: var(--accent); border-color: var(--accent); }
+
+    /* ── EXPERIENCE ── */
+    #experience { background: var(--card); }
+    .exp-item {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 3rem;
+      padding: 2rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .exp-item:first-child { padding-top: 0; }
+    .exp-meta { color: var(--muted); font-size: 0.82rem; }
+    .exp-period { font-weight: 500; color: var(--ink); font-size: 0.85rem; margin-bottom: 0.3rem; }
+    .exp-company { font-size: 0.98rem; letter-spacing: 0.05em; }
+    .exp-role {
+      font-family: var(--serif);
+      font-size: 1.8rem;
+      margin-bottom: 0.8rem;
+    }
+    .exp-bullets { list-style: none; }
+    .exp-bullets li {
+      font-size: 0.88rem;
+      color: var(--muted);
+      padding: 0.3rem 0;
+      padding-left: 1.2rem;
+      position: relative;
+    }
+    .exp-bullets li::before {
+      content: '—';
+      position: absolute; left: 0;
+      color: var(--accent);
+      font-size: 0.7rem;
+      top: 0.38rem;
+    }
+
+    /* ── CONTACT / SOCIALS ── */
+    #contact {
+      text-align: center;
+      padding: 7rem 5vw;
+    }
+    #contact h2 { margin-bottom: 0.5rem; }
+    .contact-sub {
+      color: var(--muted);
+      font-size: 1rem;
+      margin-bottom: 3rem;
+    }
+    .socials {
+      display: flex; flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+      margin-bottom: 3rem;
+    }
+    .social-btn {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink);
+      text-decoration: none;
+      border: 1px solid var(--border);
+      padding: 0.7rem 1.4rem;
+      border-radius: 2px;
+      background: var(--bg);
+      transition: background 0.2s, border-color 0.2s, color 0.2s;
+    }
+    .social-btn:hover {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--bg);
+    }
+    .social-btn svg { width: 15px; height: 15px; }
+    .resume-btn {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #fff;
+      background: var(--ink);
+      text-decoration: none;
+      border: 1px solid var(--ink);
+      padding: 0.85rem 2rem;
+      border-radius: 2px;
+      transition: background 0.2s;
+    }
+    .resume-btn:hover { background: var(--accent); border-color: var(--accent); }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.5rem 5vw;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      #hero { grid-template-columns: 1fr; min-height: auto; padding-top: 7rem; }
+      .hero-photo { display: flex; justify-content: center; order: -1; }
+      .photo-frame { max-width: 260px; }
+      .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .projects-grid { grid-template-columns: 1fr 1fr; }
+      .exp-item { grid-template-columns: 1fr; gap: 0.5rem; }
+    }
+    @media (max-width: 580px) {
+      .projects-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+  <img src="https://i.postimg.cc/pdZYt4Rn/sg-removebg-preview-(1).png" alt="My signature.">
+</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-text">
+    <p class="hero-label">An Aspiring Product x Marketing Professional</p>
+    <h1>Hello, I am<br><em>Siddhanta.</em><br>Check out what I've been up to.</h1>
+    <a class="hero-cta" href="#projects">
+      View Projects
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+    </a>
+  </div>
+  <div class="hero-photo">
+  <div class="photo-frame">
+  <img src="https://i.postimg.cc/4NMy05tC/IMG-20260319-002957.png" alt="Siddhanta Ghosh" style="width:100%;height:100%;object-fit:cover;object-position:top;">
+</div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <p class="section-label reveal">About</p>
+  <h2 class="reveal">A little about me :)</h2>
+  <div class="section-rule reveal"></div>
+  <div class="about-grid">
+    <div class="about-body reveal">
+      <p>I'm <strong>Siddhanta Ghosh</strong>, a 25-year-old product-minded creative currently pursuing my PGPM at <strong>Great Lakes Institute of Management, Chennai</strong>. With 32 months of professional experience, I bridge the gap between strategy and execution.</p>
+      <p>My background as a <strong>Design Engineer at Systema Fabtech</strong> gave me hands-on experience in market intelligence, cross-functional coordination, and translating complex datasets into decision-ready narratives for senior leadership.</p>
+      <p>I'm passionate about <strong>product management, GTM strategy, and building things that matter</strong> — from case studies on iconic brand campaigns to AI-powered platforms with real-world impact.</p>
+      <p>Outside work, I indulge in occasional racket sports of all kinds, graphic designing, and am a community contributor through financial literacy outreach.</p>
+      <div class="skills-grid">
+        <span class="skill-tag">Product Strategy</span>
+        <span class="skill-tag">Product Lifecycle</span>
+        <span class="skill-tag">Agile PM</span>
+        <span class="skill-tag">Project Management</span>
+        <span class="skill-tag">Stakeholder Mgmt</span>
+        <span class="skill-tag">Data Visualization</span>
+        <span class="skill-tag">Report Writing</span>
+        <span class="skill-tag">Process Optimization</span>
+        <span class="skill-tag">Cross-team Collaboration</span>
+        <span class="skill-tag">Client Presentations</span>
+      </div>
+    </div>
+    <div class="about-side reveal">
+      <div class="info-row"><span class="label">Location</span><span class="val">Chennai, India</span></div>
+      <div class="info-row"><span class="label">Native Location</span><span class="val">Kolkata, India</span></div>
+      <div class="info-row"><span class="label">MBA</span><span class="val">GLIM Chennai (PGPM)</span></div>
+      <div class="info-row"><span class="label">B.Tech</span><span class="val">IEM Kolkata (in EEE)</span></div>
+      <div class="info-row"><span class="label">Experience</span><span class="val">32 Months</span></div>
+      <div class="info-row"><span class="label">Languages</span><span class="val">English · Hindi · Bengali</span></div>
+      <div class="cert-list">
+        <h4>CERTIFICATIONS:</h4>
+        <div class="cert-item"><span class="cert-dot"></span>Product Strategy Micro-Certification — Product School, 2025</div>
+        <div class="cert-item"><span class="cert-dot"></span>Product Launches Micro-Certification — Product School, 2025</div>
+        <div class="cert-item"><span class="cert-dot"></span>Product Management Basics — Pendo, 2025</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- PROJECTS -->
+<section id="projects">
+  <p class="section-label reveal">Work</p>
+  <h2 class="reveal">Projects & Case Studies</h2>
+  <div class="section-rule reveal"></div>
+  <div class="projects-grid">
+
+    <!-- Project 1 -->
+    <a class="project-card reveal" href="https://marsmusk.github.io/jbswagcasestudy/" target="_blank" rel="noopener">
+      <div class="thumb">
+        <!-- Replace the SVG and text below with: <img src="your-thumbnail.jpg" alt="JB Swag" style="width:100%;height:100%;object-fit:cover;"> -->
+       <img src="https://i.guim.co.uk/img/media/72ad187da23a6a7b5fb26215e79d4228a092f27d/431_0_7686_6149/master/7686.png?width=1200&height=1200&quality=85&auto=format&fit=crop&s=8553f0be50d203c447f911ced498c561" alt="JB Swag" style="width:100%;height:100%;object-fit:cover;">
+      </div>
+      <div class="project-info">
+        <p class="project-tag">Case Study · Guerilla Marketing</p>
+        <h3 class="project-title">Justin Bieber's SWAG Album Rollout</h3>
+        <p class="project-desc">Examined how a zero-traditional-promotion launch used structured content sequencing and fan engagement to generate measurable brand impact.</p>
+        <span class="project-link">View Case Study →</span>
+      </div>
+    </a>
+
+    <!-- Project 2 -->
+    <a class="project-card reveal" href="https://marsmusk.github.io/apple1984casestudy/" target="_blank" rel="noopener">
+      <div class="thumb">
+      <img src="https://i.guim.co.uk/img/static/sys-images/Observer/Pix/pictures/2014/1/30/1391100667437/Apple-ad-Naughton-008.jpg?width=465&dpr=1&s=none&crop=none" alt="Apple 1984" style="width:100%;height:100%;object-fit:cover;"> -->
+      </div>
+      <div class="project-info">
+        <p class="project-tag">Case Study · Brand Analysis</p>
+        <h3 class="project-title">Apple '1984' Campaign Analysis</h3>
+        <p class="project-desc">Narrative-led product positioning analysis of TBWA\Chiat\Day's iconic campaign — deconstructing emotional resonance over technical specs.</p>
+        <span class="project-link">View Case Study →</span>
+      </div>
+    </a>
+
+    <!-- Project 3 -->
+    <a class="project-card reveal" href="https://marsmusk.github.io/aiinterviewcoachincollabwpaypal/" target="_blank" rel="noopener">
+      <div class="thumb">
+        <img src="https://i.postimg.cc/Jz0DYzL7/screen1.gif" alt="AI Interview Coach" style="width:100%;height:100%;object-fit:cover;">
+      </div>
+      <div class="project-info">
+        <p class="project-tag">AI NPD · Product Development</p>
+        <h3 class="project-title">AI Interview Coach × PayPal</h3>
+        <p class="project-desc">Led development of a GenAI-powered interview prep platform using RAG architecture and agentic workflows. MVP ready; awaiting GLIM incubator funding.</p>
+        <span class="project-link">View Project →</span>
+      </div>
+    </a>
+        <!-- Project 4 -->
+    <a class="project-card reveal" href="https://marsmusk.github.io/redditproductbreakdown/" target="_blank" rel="noopener">
+      <div class="thumb">
+        <img src="https://platform.theverge.com/wp-content/uploads/sites/2/chorus/uploads/chorus_asset/file/25415811/Untitled.gif?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=1080" alt="redditproductbreakdown" style="width:100%;height:100%;object-fit:cover;">
+      </div>
+      <div class="project-info">
+        <p class="project-tag">CASE STUDY · PRODUCT DEVELOPMENT</p>
+        <h3 class="project-title">Reddit Product Breakdown</h3>
+        <p class="project-desc">An attempt at a product breakdown of Reddit’s product features, design, and user experience, analyzing core functionalities, engagement loops, monetization strategies, and growth levers through a product management lens.</p>
+        <span class="project-link">View Case Study →</span>
+      </div>
+    </a>
+
+    <!-- Project 5 -->
+    <a class="project-card reveal" href="https://marsmusk.github.io/hungerboxcasestudy/" target="_blank" rel="noopener">
+      <div class="thumb">
+        <img src="https://play-lh.googleusercontent.com/XHq1Ny9P2BeRq4JrycoCawLfRKXM9KO-_aA6mgaDWYWQekdt4DWHUBxLvRWJM549_NnK" alt="hungerboxproductbreakdown" style="width:100%;height:100%;object-fit:cover;">
+      </div>
+      <div class="project-info">
+        <p class="project-tag">PRODUCT RESEARCH · PRODUCT DEVELOPMENT</p>
+        <h3 class="project-title">HungerBox Product Breakdown</h3>
+        <p class="project-desc">An attempt at a product breakdown of HungerBox’s product features, design, analyzing core functionalities, target markets, monetization strategies, and growth levers through a product management and marketing lens.</p>
+        <span class="project-link">View Product Deep-Dive →</span>
+      </div>
+    </a>
+        <!-- Project 6 -->
+    <a class="project-card reveal" href="https://marsmusk.github.io/microsoftzunecasestudy/" target="_blank" rel="noopener">
+      <div class="thumb">
+        <img src="https://www.jamasoftware.com/media/2018/08/microsoft_zune_00_.jpg" alt="zuneproductbreakdown" style="width:100%;height:100%;object-fit:cover;">
+      </div>
+      <div class="project-info">
+        <p class="project-tag">PRODUCT STUDY · PRODUCT MANAGEMENT</p>
+        <h3 class="project-title">Zune Product Study</h3>
+        <p class="project-desc">An attempt at a strategic analysis of Microsoft's ambitious attempt to dethrone the iPod and the lessons embedded in a beautifully engineered failure.</p>
+        <span class="project-link">View Product Study →</span>
+      </div>
+    </a>
+            <!-- Project 7 -->
+    <a class="project-card reveal" href="https://marsmusk.github.io/googleprojectaracasestudy/" target="_blank" rel="noopener">
+      <div class="thumb">
+        <img src="https://cdn.dribbble.com/userupload/19875837/file/original-4764744e7fb9df36bde16e0abdf39ad4.gif" alt="araproductbreakdown" style="width:100%;height:100%;object-fit:cover;">
+      </div>
+      <div class="project-info">
+        <p class="project-tag">PRODUCT STUDY · MISCELLANEOUS</p>
+        <h3 class="project-title">Google's Modular Project ARA Case Study</h3>
+        <p class="project-desc">An in-depth examination of Google's most ambitious hardware experiment — and the lessons it left behind for the entire tech industry.
+       </p>
+        <span class="project-link">View Product Study →</span>
+      </div>
+    </a>
+                <!-- Project 8 -->
+    <a class="project-card reveal" href="https://marsmusk.github.io/msedgecasestudy/" target="_blank" rel="noopener">
+      <div class="thumb">
+        <img src="https://images.firstpost.com/wp-content/uploads/2019/11/microsoft-edge-chromium.jpg" alt="edgeproductbreakdown" style="width:100%;height:100%;object-fit:cover;">
+      </div>
+      <div class="project-info">
+        <p class="project-tag">PRODUCT STUDY · PRODUCT MANAGEMENT</p>
+        <h3 class="project-title">Microsoft Edge: The Browser people refuse to like.</h3>
+        <p class="project-desc">From Internet Explorer's graveyard to Chromium's second act — a forensic look at how Microsoft built a genuinely good browser and still can't make people want it.
+       </p>
+        <span class="project-link">View Product Study →</span>
+      </div>
+    </a>
+                    <!-- Project 9 -->
+    <a class="project-card reveal" href="https://marsmusk.github.io/yt-music-vs-spotify-indiabysg/" target="_blank" rel="noopener">
+      <div class="thumb">
+        <img src="https://blog.paytunes.in/blog/wp-content/uploads/2023/05/if_spotify_then_youtube.png" alt="edgeproductbreakdown" style="width:100%;height:100%;object-fit:cover;">
+      </div>
+      <div class="project-info">
+        <p class="project-tag">MARKET ANALYSIS</p>
+        <h3 class="project-title">Why YT Music is being preferred more than Spotify among Indians?</h3>
+        <p class="project-desc">A data-driven analysis of why YouTube Music is gaining the upper hand in India's music streaming market.
+       </p>
+        <span class="project-link">View Market Analysis →</span>
+      </div>
+    </a>
+
+
+
+  </div>
+</section>
+
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <p class="section-label reveal">Experience</p>
+  <h2 class="reveal">Where I've worked</h2>
+  <div class="section-rule reveal"></div>
+
+  <div class="exp-item reveal">
+    <div class="exp-meta">
+      <p class="exp-period">Aug 2022 — Apr 2025</p>
+      <p class="exp-company">Systema Fabtech</p>
+    </div>
+    <div>
+      <h3 class="exp-role">Design Engineer</h3>
+      <ul class="exp-bullets">
+        <li>Conducted market and competitive landscape analysis across pricing and supplier segments; contributed to a ~10% improvement in sourcing outcomes.</li>
+        <li>Owned end-to-end requirement documentation and cross-functional coordination frameworks, ensuring 100% SLA adherence and on-time delivery.</li>
+        <li>Translated complex datasets into PRD-style reports and executive proposals for senior leadership.</li>
+        <li>Designed scalable product documentation frameworks, improving cross-stakeholder workflow transparency by ~15%.</li>
+        <li>Led client discovery sessions to surface, validate, and scope complex business requirements.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="exp-item reveal">
+    <div class="exp-meta">
+      <p class="exp-period">2020 — 2022</p>
+      <p class="exp-company">Utsav App</p>
+    </div>
+    <div>
+      <h3 class="exp-role">Interim Lead Graphic Designer and UI Designer</h3>
+      <ul class="exp-bullets">
+        <li>Orchestrated comprehensive user research initiatives, driving a 15% improvement in user engagement through iterative A/B testing and user-centered design enhancements.</li>
+        <li>Improvised the product which further raised investments and collaborated with design team to craft engaging visuals for over ~100 collaborations</li>
+        <li>Executed end-to-end website rebuild; conducted user surveys with internal stakeholders to validate information architecture.</li>
+        <li>Delivered responsive Figma wireframes addressing navigation pain points, enabling faster deployment with improved adoption readiness.</li>
+      </ul>
+    </div>
+  </div>
+
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <p class="section-label reveal">Let's connect</p>
+  <h2 class="reveal">Get in touch!</h2>
+  <p class="contact-sub reveal">Open to product roles, marketing roles, collaborations, and ofcourse good conversations.</p>
+
+  <div class="socials reveal">
+    <!-- LinkedIn — replace href with your actual LinkedIn URL -->
+    <a class="social-btn" href="https://www.linkedin.com/in/siddhantaghosh0712/?skipRedirect=true" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+      LinkedIn
+    </a>
+    <!-- Gmail — replace with your actual email -->
+    <a class="social-btn" href="bonjellion2000@gmail.com">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      Gmail
+    </a>
+    <!-- GitHub -->
+    <a class="social-btn" href="https://github.com/marsmusk" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      GitHub
+    </a>
+  </div>
+
+  <a class="resume-btn reveal" href="https://docs.google.com/document/d/1f60IHlvSnQbWq2Bmy95lrW9LcTYwXaGT/edit?usp=sharing&ouid=117694614413320182000&rtpof=true&sd=true" download>
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+    Download Resume
+  </a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>© 2026 Siddhanta Ghosh</span>
+</footer>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
